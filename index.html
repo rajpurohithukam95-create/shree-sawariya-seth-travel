@@ -3,239 +3,687 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shree Sawariya Seth Travel</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f9ff;color:#18324d}
-header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd}
-.logo{font-size:19px;font-weight:bold;color:#0b3970}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8ff;color:#18324d}
+header{background:#fff;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd;flex-wrap:wrap;gap:12px}
+.logo{font-size:18px;font-weight:bold;color:#0b3970}
 .logo small{display:block;font-size:10px;color:#1680db;letter-spacing:2px}
-nav a{margin:0 9px;text-decoration:none;color:#17365c;font-weight:bold}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#17365c;font-weight:bold;font-size:14px}
 button,.btn{padding:12px 17px;border:0;border-radius:8px;background:#1677d2;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
-.hero{padding:75px 7%;background:linear-gradient(120deg,#08284d,#1677d2);color:white}
-.hero h1{font-size:45px;margin:12px 0}
-.hero p{font-size:17px;line-height:1.7;max-width:600px}
-section{padding:45px 6%}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e5f0ff;color:#0b3970}
+.danger{background:#d93636}
+.hero{padding:55px 7%;background:linear-gradient(120deg,#08284d,#1677d2);color:white}
+.hero h1{font-size:clamp(30px,5vw,45px);margin:12px 0}
+.hero p{font-size:17px;line-height:1.7;max-width:650px}
+section{padding:40px 6%}
 h2{text-align:center;color:#0b3970}
 .sub{text-align:center;color:#64748b}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.card{background:white;padding:23px;border-radius:14px;box-shadow:0 3px 15px #dce6f2}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
+.card,.panel,.calculator,.adminbox{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #dce6f2}
 .card h3{color:#0b3970}
 .card p{line-height:1.6;color:#64748b}
 .card a{color:#1677d2;font-weight:bold;text-decoration:none}
-.calculator{background:#eaf4ff;border-radius:16px;padding:25px;max-width:850px;margin:25px auto}
 input,select{width:100%;padding:13px;border:1px solid #cbdced;border-radius:8px;margin:7px 0 15px;font-size:15px}
-label{font-weight:bold;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{font-weight:bold;font-size:14px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .price{font-size:30px;color:#12834a;font-weight:bold;margin:10px 0}
+.calculator{background:#eaf4ff;max-width:950px;margin:25px auto}
+#map{height:320px;border-radius:12px;margin-top:15px}
+.hidden{display:none!important}
+.center{max-width:440px;margin:45px auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #dce6f2}
+.center h2{margin-top:5px}
+.center button{width:100%}
+.small{font-size:12px;color:#64748b;line-height:1.6}
+.notice{padding:12px;background:#fff4d9;border:1px solid #e8d49b;border-radius:9px;color:#70551b;font-size:13px;line-height:1.5}
 .contacts{background:white;border-radius:15px;padding:25px;max-width:700px;margin:25px auto;text-align:center}
 .contacts a{color:#12834a;font-weight:bold;text-decoration:none}
-.admin{max-width:850px;margin:25px auto;background:white;padding:22px;border-radius:14px}
+.item{padding:12px;border-bottom:1px solid #e4ebf4;line-height:1.6}
 footer{background:#08284d;color:white;text-align:center;padding:28px;line-height:1.8}
-@media(max-width:650px){
-nav{display:none}.hero h1{font-size:34px}
+@media(max-width:700px){
 .services{grid-template-columns:1fr}
 .grid{grid-template-columns:1fr}
+nav{gap:9px}
+nav a{font-size:12px}
+.hero{padding:40px 6%}
 }
 </style>
 </head>
+
 <body>
 
+<!-- CUSTOMER LOGIN -->
+<div id="loginPage">
+  <div class="center">
+    <h2>🚖 SHREE SAWARIYA SETH</h2>
+    <p class="sub">TRAVEL • TICKETS • TOURS</p>
+    <h2>Welcome!</h2>
+    <p class="sub">Login with your mobile number</p>
+
+    <div id="phoneBox">
+      <label>Mobile Number</label>
+      <input id="mobile" type="tel" maxlength="10" placeholder="10 digit mobile number">
+      <button onclick="getOTP()">Get OTP</button>
+    </div>
+
+    <div id="otpBox" class="hidden">
+      <p>Testing OTP आपके लिए तैयार है।</p>
+      <label>Enter 6 Digit OTP</label>
+      <input id="otp" type="text" maxlength="6" placeholder="Enter OTP">
+      <button onclick="verifyOTP()">Verify & Login</button>
+      <button class="secondary" onclick="backToPhone()" style="margin-top:10px">Change Number</button>
+    </div>
+
+    <p id="loginMessage" class="small"></p>
+    <div class="notice">
+      Testing mode: OTP <b>123456</b><br>
+      अभी कोई SMS नहीं भेजा जाएगा। यह केवल demo login है।
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN: Open website URL with #admin -->
+<div id="adminLoginPage" class="hidden">
+  <div class="center">
+    <h2>🔐 Admin Login</h2>
+    <p class="sub">Private Administration</p>
+    <label>Admin PIN</label>
+    <input id="adminPin" type="password" placeholder="Enter Admin PIN">
+    <button onclick="adminLogin()">Admin Login</button>
+    <p id="adminMessage" class="small"></p>
+    <p class="small">Demo PIN: 2468</p>
+    <a href="#" class="btn secondary" style="width:100%;text-align:center">Customer Login</a>
+  </div>
+</div>
+
+<!-- CUSTOMER WEBSITE -->
+<div id="customerApp" class="hidden">
+
 <header>
-<div class="logo">SHREE SAWARIYA SETH TRAVEL
-<small>TRAVEL • TICKETS • TOURS</small></div>
-<nav>
-<a href="#services">Services</a>
-<a href="#fare">Car Fare</a>
-<a href="#contact">Contact</a>
-</nav>
-<button onclick="changeLanguage()" id="lang">हिन्दी</button>
+  <div class="logo">
+    SHREE SAWARIYA SETH TRAVEL
+    <small>TRAVEL • TICKETS • TOURS</small>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#fare">Car Fare</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="secondary" onclick="changeLanguage()" id="lang">English</button>
+  <button class="danger" onclick="logout()">Logout</button>
 </header>
 
 <div class="hero">
-<h1 id="heading">आपका सफर,<br>हमारी जिम्मेदारी।</h1>
-<p id="intro">ट्रेन, बस, फ्लाइट टिकट, कार रेंटल और टूर पैकेज के लिए हमसे संपर्क करें। आपकी यात्रा को आसान बनाना हमारा उद्देश्य है।</p>
-<a class="btn" href="https://wa.me/919001666262">WhatsApp Enquiry</a>
+  <h1 id="heading">आपका सफर,<br>हमारी जिम्मेदारी।</h1>
+  <p id="intro">ट्रेन, बस, फ्लाइट टिकट, कार रेंटल और टूर पैकेज के लिए हमसे संपर्क करें। आपकी यात्रा को आसान बनाना हमारा उद्देश्य है।</p>
+  <a class="btn" href="#fare">Car Fare Calculate करें</a>
+  <a class="btn secondary" href="https://wa.me/919001666262" target="_blank">WhatsApp Enquiry</a>
+  <p class="small" style="color:white">Welcome, <b id="customerMobile"></b></p>
 </div>
 
 <section id="services">
-<h2>हमारी यात्रा सेवाएँ</h2>
-<p class="sub">आपकी हर यात्रा के लिए एक ही जगह।</p>
-<div class="services">
+  <h2>हमारी यात्रा सेवाएँ</h2>
+  <p class="sub">आपकी हर यात्रा के लिए एक ही जगह।</p>
 
+  <div class="services">
+    <div class="card">
+      <h3>🚆 Train Booking</h3>
+      <p>ट्रेन टिकट बुकिंग के लिए WhatsApp पर संपर्क करें।</p>
+      <a href="https://wa.me/919001666262?text=Namaste%2C%20mujhe%20Train%20Ticket%20Book%20Karwani%20Hai" target="_blank">WhatsApp Enquiry →</a>
+    </div>
 
-<div class="card">
-<h3>🚆 Train Booking</h3>
-<p>ट्रेन टिकट बुकिंग के लिए WhatsApp पर संपर्क करें।</p>
-<a href="https://wa.me/919001666262?text=Namaste%2C%20mujhe%20Train%20Ticket%20Book%20Karwani%20Hai">WhatsApp Enquiry →</a>
-</div>
+    <div class="card">
+      <h3>🚌 Bus Booking</h3>
+      <p>बस टिकट बुकिंग के लिए WhatsApp पर संपर्क करें।</p>
+      <a href="https://wa.me/919001666262?text=Namaste%2C%20mujhe%20Bus%20Ticket%20Book%20Karwani%20Hai" target="_blank">WhatsApp Enquiry →</a>
+    </div>
 
-<div class="card">
-<h3>🚌 Bus Booking</h3>
-<p>बस टिकट बुकिंग के लिए WhatsApp पर संपर्क करें।</p>
-<a href="https://wa.me/919001666262?text=Namaste%2C%20mujhe%20Bus%20Ticket%20Book%20Karwani%20Hai">WhatsApp Enquiry →</a>
-</div>
+    <div class="card">
+      <h3>✈️ Flight Booking</h3>
+      <p>फ्लाइट टिकट बुकिंग के लिए WhatsApp पर संपर्क करें।</p>
+      <a href="https://wa.me/919001666262?text=Namaste%2C%20mujhe%20Flight%20Ticket%20Book%20Karwani%20Hai" target="_blank">WhatsApp Enquiry →</a>
+    </div>
 
-<div class="card">
-<h3>✈️ Flight Booking</h3>
-<p>फ्लाइट टिकट बुकिंग के लिए WhatsApp पर संपर्क करें।</p>
-<a href="https://wa.me/919001666262?text=Namaste%2C%20mujhe%20Flight%20Ticket%20Book%20Karwani%20Hai">WhatsApp Enquiry →</a>
-</div>
+    <div class="card">
+      <h3>🚘 Car Rental</h3>
+      <p>Creta और अन्य गाड़ियों की सुविधा के लिए पूछें।</p>
+      <a href="#fare">किराया देखें →</a>
+    </div>
 
-<div class="card">
-<h3>🚘 Car Rental</h3>
-<p>Creta और अन्य गाड़ियों की सुविधा के लिए पूछें।</p>
-<a href="#fare">किराया देखें →</a>
-</div>
+    <div class="card">
+      <h3>🏞️ Tour Packages</h3>
+      <p>अपनी पसंद की जगह के लिए टूर की जानकारी लें।</p>
+      <a href="https://wa.me/919001666262?text=Tour%20Package%20Enquiry" target="_blank">Enquiry →</a>
+    </div>
 
-<div class="card">
-<h3>🏞️ Tour Packages</h3>
-<p>अपनी पसंद की जगह के लिए टूर की जानकारी लें।</p>
-<a href="https://wa.me/919001666262">Enquiry →</a>
-</div>
-
-<div class="card">
-<h3>💬 WhatsApp Booking</h3>
-<p>सीधे हमसे संपर्क करें और अपनी यात्रा प्लान करें।</p>
-<a href="https://wa.me/918619857960">Chat Now →</a>
-</div>
-
-</div>
+    <div class="card">
+      <h3>💬 WhatsApp Booking</h3>
+      <p>सीधे हमसे संपर्क करें और अपनी यात्रा प्लान करें।</p>
+      <a href="https://wa.me/918619857960" target="_blank">Chat Now →</a>
+    </div>
+  </div>
 </section>
 
-<section id="fare">
-<h2>🚘 Car Trip Fare Calculator</h2>
-<p class="sub">अपनी दूरी डालें और अनुमानित किराया जानें।</p>
+<section id="fare" style="background:#eaf4ff">
+  <h2>🚘 Automatic KM & Car Fare Calculator</h2>
+  <p class="sub">Pickup और Drop location डालें। Map से road distance calculate करें।</p>
 
-<div class="calculator">
-<div class="grid">
-<div>
-<label>Pickup Location</label>
-<input id="pickup" placeholder="जैसे Raythal">
-</div>
-<div>
-<label>Drop Location</label>
-<input id="drop" placeholder="जैसे Jalore">
-</div>
-<div>
-<label>Car Select करें</label>
-<select id="vehicle" onchange="calculate()">
-<option value="creta">Creta</option>
-<option value="other">Other Car</option>
-</select>
-</div>
-<div>
-<label>Distance (KM)</label>
-<input id="km" type="number" min="1" placeholder="जैसे 100" oninput="calculate()">
-</div>
-</div>
-<p>आपका अनुमानित किराया:</p>
-<div class="price" id="price">₹0</div>
-<button onclick="booking()">WhatsApp पर Booking करें</button>
-<p><small>अंतिम किराया, टोल और अन्य शुल्क की पुष्टि WhatsApp पर होगी। दूरी अभी मैन्युअल डालनी होगी।</small></p>
-</div>
+  <div class="calculator">
+    <div class="grid">
+      <div>
+        <label>Pickup Location</label>
+        <input id="pickup" placeholder="जैसे Raythal, Rajasthan">
+      </div>
+      <div>
+        <label>Drop Location</label>
+        <input id="drop" placeholder="जैसे Jalore, Rajasthan">
+      </div>
+      <div>
+        <label>Car Select करें</label>
+        <select id="vehicle" onchange="calculateFare()">
+          <option value="creta">Creta</option>
+          <option value="other">Other Car</option>
+        </select>
+      </div>
+      <div>
+        <label>Trip Type</label>
+        <select id="trip" onchange="calculateFare()">
+          <option value="one">One Way</option>
+          <option value="round">Round Trip</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="mapButton" onclick="calculateRoute()">📍 Automatic KM Calculate करें</button>
+    <div id="map"></div>
+
+    <p>Estimated Distance:</p>
+    <b id="distance">— KM</b>
+    <p>आपका अनुमानित किराया:</p>
+    <div class="price" id="price">₹0</div>
+
+    <button onclick="booking()">WhatsApp पर Booking करें</button>
+    <p class="small">किराया अनुमानित है। Toll, parking, waiting और अन्य शुल्क अलग हो सकते हैं। Final fare WhatsApp पर confirm होगा।</p>
+  </div>
 </section>
 
 <section id="contact">
-<h2>हमसे संपर्क करें</h2>
-<div class="contacts">
-<p><b>Shree Sawariya Seth Travel</b></p>
-<p>📍 Raythal, Rajasthan – 343042</p>
-<p>📱 <a href="https://wa.me/919001666262">9001666262 – WhatsApp</a></p>
-<p>📱 <a href="https://wa.me/918619857960">8619857960 – WhatsApp</a></p>
-</div>
+  <h2>हमसे संपर्क करें</h2>
+  <div class="contacts">
+    <p><b>Shree Sawariya Seth Travel</b></p>
+    <p>📍 Raythal, Rajasthan – 343042</p>
+    <p>📱 <a href="https://wa.me/919001666262">9001666262 – WhatsApp</a></p>
+    <p>📱 <a href="https://wa.me/918619857960">8619857960 – WhatsApp</a></p>
+  </div>
 </section>
 
 <section>
-<div class="admin">
-<h2>⚙️ Admin Fare Settings</h2>
-<p class="sub">यह शुरुआती डेमो सेटिंग है। अपने ब्राउज़र में रेट बदलें।</p>
-<label>Creta Rate (₹/KM)</label>
-<input type="number" id="cretaRate" value="15">
-<label>Other Car Rate (₹/KM)</label>
-<input type="number" id="otherRate" value="12">
-<label>Minimum Fare (₹)</label>
-<input type="number" id="minimum" value="300">
-<button onclick="saveRates()">Save Rates</button>
-<p id="saved"></p>
-</div>
+  <div class="panel">
+    <h2>My Account</h2>
+    <p>Mobile Number: <b id="profileMobile"></b></p>
+    <h3>My Enquiries</h3>
+    <div id="myBookings">अभी कोई enquiry नहीं है।</div>
+  </div>
 </section>
 
 <footer>
-<b>SHREE SAWARIYA SETH TRAVEL</b><br>
-Raythal, Rajasthan – 343042, India<br>
-© 2026 All Rights Reserved.
+  <b>SHREE SAWARIYA SETH TRAVEL</b><br>
+  Raythal, Rajasthan – 343042, India<br>
+  © 2026 All Rights Reserved.
 </footer>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminApp" class="hidden">
+<header>
+  <div class="logo">SHREE SAWARIYA SETH – ADMIN</div>
+  <button class="danger" onclick="adminLogout()">Logout</button>
+</header>
+
+<section>
+  <div class="adminbox">
+    <h2>⚙️ Admin Dashboard</h2>
+    <div class="notice">
+      यह demo admin portal है। PIN और data browser में हैं, इसलिए अभी production-security नहीं है। केवल testing के लिए इस्तेमाल करें।
+    </div>
+
+    <h3>Car Fare Settings</h3>
+    <label>Creta Rate (₹/KM)</label>
+    <input type="number" id="cretaRate" min="1">
+
+    <label>Other Car Rate (₹/KM)</label>
+    <input type="number" id="otherRate" min="1">
+
+    <label>Minimum Fare (₹)</label>
+    <input type="number" id="minimum" min="0">
+
+    <label>WhatsApp Number (country code सहित)</label>
+    <input id="adminWhatsapp" placeholder="919001666262">
+
+    <button onclick="saveRates()">Save Settings</button>
+    <p id="saved"></p>
+
+    <hr>
+    <h3>Customer Enquiries (इस browser में saved)</h3>
+    <div id="allBookings">अभी कोई enquiry नहीं है।</div>
+    <button class="danger" onclick="clearBookings()">Clear Enquiries</button>
+  </div>
+</section>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const defaults={creta:15,other:12,minimum:300};
+const TEST_OTP = "123456";
+const ADMIN_PIN = "2468"; // DEMO ONLY - public website पर secure नहीं है
+const DEFAULTS = {
+  creta:15,
+  other:12,
+  minimum:300,
+  whatsapp:"919001666262"
+};
+
+let currentUser = "";
+let routeKM = 0;
+let map = null;
+let routeLine = null;
+let routeMarkers = [];
+
+const $ = id => document.getElementById(id);
 
 function getRates(){
-try{return {...defaults,...JSON.parse(localStorage.getItem("travelRates")||"{}")}}
-catch(e){return defaults}
+  try{
+    return {...DEFAULTS,...JSON.parse(localStorage.getItem("travelRates")||"{}")};
+  }catch(e){
+    return {...DEFAULTS};
+  }
+}
+
+function getBookings(){
+  try{
+    return JSON.parse(localStorage.getItem("travelBookings")||"[]");
+  }catch(e){
+    return [];
+  }
+}
+
+function saveBookings(data){
+  localStorage.setItem("travelBookings",JSON.stringify(data));
+}
+
+/* PAGE CONTROL */
+function showPage(id){
+  ["loginPage","adminLoginPage","customerApp","adminApp"].forEach(x=>{
+    $(x).classList.add("hidden");
+  });
+  $(id).classList.remove("hidden");
+}
+
+/* CUSTOMER OTP LOGIN */
+function getOTP(){
+  const mobile = $("mobile").value.trim();
+
+  if(!/^[6-9]\d{9}$/.test(mobile)){
+    $("loginMessage").textContent="सही 10 digit Indian mobile number डालें।";
+    return;
+  }
+
+  currentUser = mobile;
+  $("phoneBox").classList.add("hidden");
+  $("otpBox").classList.remove("hidden");
+  $("loginMessage").textContent="Testing OTP: 123456";
+}
+
+function verifyOTP(){
+  const otp = $("otp").value.trim();
+
+  if(otp !== TEST_OTP){
+    $("loginMessage").textContent="OTP गलत है। दोबारा कोशिश करें।";
+    return;
+  }
+
+  localStorage.setItem("travelSession",currentUser);
+  openCustomer();
+}
+
+function backToPhone(){
+  $("phoneBox").classList.remove("hidden");
+  $("otpBox").classList.add("hidden");
+  $("otp").value="";
+}
+
+function openCustomer(){
+  currentUser = localStorage.getItem("travelSession");
+
+  if(!currentUser){
+    showPage("loginPage");
+    return;
+  }
+
+  $("customerMobile").textContent=currentUser;
+  $("profileMobile").textContent=currentUser;
+  showPage("customerApp");
+  showMyBookings();
+
+  setTimeout(initMap,400);
+}
+
+function logout(){
+  localStorage.removeItem("travelSession");
+  currentUser="";
+  $("mobile").value="";
+  $("otp").value="";
+  $("phoneBox").classList.remove("hidden");
+  $("otpBox").classList.add("hidden");
+  showPage("loginPage");
+}
+
+/* ADMIN LOGIN */
+function adminLogin(){
+  if($("adminPin").value !== ADMIN_PIN){
+    $("adminMessage").textContent="गलत Admin PIN!";
+    return;
+  }
+
+  showPage("adminApp");
+  loadRates();
+  showAllBookings();
+}
+
+function adminLogout(){
+  $("adminPin").value="";
+  location.hash="";
+  showPage("loginPage");
+}
+
+/* ADMIN SETTINGS */
+function loadRates(){
+  const r=getRates();
+  $("cretaRate").value=r.creta;
+  $("otherRate").value=r.other;
+  $("minimum").value=r.minimum;
+  $("adminWhatsapp").value=r.whatsapp;
 }
 
 function saveRates(){
-const rates={
-creta:Math.max(0,Number(document.getElementById("cretaRate").value)||0),
-other:Math.max(0,Number(document.getElementById("otherRate").value)||0),
-minimum:Math.max(0,Number(document.getElementById("minimum").value)||0)
-};
-localStorage.setItem("travelRates",JSON.stringify(rates));
-document.getElementById("saved").textContent="Rates Saved!";
-calculate();
+  const r={
+    creta:Number($("cretaRate").value),
+    other:Number($("otherRate").value),
+    minimum:Number($("minimum").value),
+    whatsapp:$("adminWhatsapp").value.replace(/\D/g,"")
+  };
+
+  if(r.creta<=0 || r.other<=0 || r.minimum<0 || r.whatsapp.length<10){
+    alert("सही rates और WhatsApp number भरें।");
+    return;
+  }
+
+  localStorage.setItem("travelRates",JSON.stringify(r));
+  $("saved").textContent="Settings इस browser में save हो गई हैं।";
+  calculateFare();
 }
 
-function calculate(){
-const r=getRates();
-const km=Number(document.getElementById("km").value)||0;
-const type=document.getElementById("vehicle").value;
-const rate=type==="creta"?r.creta:r.other;
-const total=km>0?Math.max(r.minimum,km*rate):0;
-document.getElementById("price").textContent="₹"+Math.round(total).toLocaleString("en-IN");
+/* MAP */
+function initMap(){
+  if(map){
+    setTimeout(()=>map.invalidateSize(),200);
+    return;
+  }
+
+  if(typeof L==="undefined"){
+    $("distance").textContent="Map load नहीं हुआ। Internet check करें।";
+    return;
+  }
+
+  map=L.map("map").setView([25.15,72.25],8);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,
+    attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
 }
 
+async function findLocation(query){
+  const url="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(query);
+
+  const response=await fetch(url,{
+    headers:{"Accept-Language":"en"}
+  });
+
+  if(!response.ok) throw new Error("Location search अभी उपलब्ध नहीं है।");
+
+  const data=await response.json();
+
+  if(!data.length) throw new Error("Location नहीं मिली: "+query);
+
+  return {
+    lat:Number(data[0].lat),
+    lon:Number(data[0].lon)
+  };
+}
+
+async function calculateRoute(){
+  const pickup=$("pickup").value.trim();
+  const drop=$("drop").value.trim();
+
+  if(!pickup || !drop){
+    alert("Pickup और Drop location भरें।");
+    return;
+  }
+
+  $("mapButton").disabled=true;
+  $("mapButton").textContent="Route खोज रहे हैं...";
+
+  try{
+    const a=await findLocation(pickup);
+
+    // Public Nominatim service पर requests सीमित रखें
+    await new Promise(resolve=>setTimeout(resolve,1100));
+
+    const b=await findLocation(drop);
+
+    const url=
+      `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
+
+    const response=await fetch(url);
+
+    if(!response.ok) throw new Error("Road route service उपलब्ध नहीं है।");
+
+    const data=await response.json();
+
+    if(data.code!=="Ok" || !data.routes.length){
+      throw new Error("इस route की दूरी नहीं मिल पाई।");
+    }
+
+    routeKM=data.routes[0].distance/1000;
+
+    initMap();
+
+    routeMarkers.forEach(marker=>map.removeLayer(marker));
+    routeMarkers=[];
+
+    if(routeLine) map.removeLayer(routeLine);
+
+    routeMarkers.push(L.marker([a.lat,a.lon]).addTo(map).bindPopup("Pickup"));
+    routeMarkers.push(L.marker([b.lat,b.lon]).addTo(map).bindPopup("Drop"));
+
+    routeLine=L.geoJSON(data.routes[0].geometry,{
+      style:{color:"#1677d2",weight:5}
+    }).addTo(map);
+
+    map.fitBounds(routeLine.getBounds(),{padding:[25,25]});
+
+    $("distance").textContent=routeKM.toFixed(1)+" KM";
+    calculateFare();
+
+  }catch(error){
+    alert(error.message);
+  }finally{
+    $("mapButton").disabled=false;
+    $("mapButton").textContent="📍 Automatic KM Calculate करें";
+  }
+}
+
+/* FARE CALCULATOR */
+function calculateFare(){
+  const r=getRates();
+  const type=$("vehicle").value;
+  const rate=type==="creta"?r.creta:r.other;
+  const multiplier=$("trip").value==="round"?2:1;
+
+  if(routeKM<=0){
+    $("price").textContent="₹0";
+    return 0;
+  }
+
+  const totalKM=routeKM*multiplier;
+  const total=Math.max(r.minimum,totalKM*rate);
+
+  $("price").textContent="₹"+Math.round(total).toLocaleString("en-IN");
+  return Math.round(total);
+}
+
+/* BOOKING */
 function booking(){
-const pickup=document.getElementById("pickup").value.trim();
-const drop=document.getElementById("drop").value.trim();
-const km=Number(document.getElementById("km").value)||0;
-const type=document.getElementById("vehicle").value;
-if(!pickup||!drop||km<=0){
-alert("Pickup, Drop और Distance भरें।");
-return;
+  if(!routeKM){
+    alert("पहले Automatic KM Calculate करें।");
+    return;
+  }
+
+  const pickup=$("pickup").value.trim();
+  const drop=$("drop").value.trim();
+  const type=$("vehicle").value;
+  const trip=$("trip").value;
+  const fare=calculateFare();
+  const car=type==="creta"?"Creta":"Other Car";
+
+  const bookingData={
+    mobile:currentUser,
+    pickup,
+    drop,
+    car,
+    distance:routeKM.toFixed(1),
+    fare,
+    date:new Date().toLocaleString("en-IN")
+  };
+
+  const bookings=getBookings();
+  bookings.push(bookingData);
+  saveBookings(bookings);
+
+  showMyBookings();
+
+  const message=
+`Car Booking Enquiry
+Customer: ${currentUser}
+Pickup: ${pickup}
+Drop: ${drop}
+Car: ${car}
+Trip: ${trip==="round"?"Round Trip":"One Way"}
+Distance: ${routeKM.toFixed(1)} KM
+Estimated Fare: Rs. ${fare}
+Please confirm final fare.`;
+
+  const number=getRates().whatsapp;
+
+  window.open(
+    "https://wa.me/"+number+"?text="+encodeURIComponent(message),
+    "_blank"
+  );
 }
-const r=getRates();
-const rate=type==="creta"?r.creta:r.other;
-const total=Math.max(r.minimum,km*rate);
-const car=type==="creta"?"Creta":"Other Car";
-const msg=`Car Booking Enquiry%0APickup: ${encodeURIComponent(pickup)}%0ADrop: ${encodeURIComponent(drop)}%0ACar: ${car}%0ADistance: ${km} KM%0AEstimated Fare: ₹${Math.round(total)}%0APlease confirm final fare.`;
-window.open("https://wa.me/919001666626?text="+msg,"_blank");
+
+/* CUSTOMER BOOKING HISTORY */
+function showMyBookings(){
+  const list=getBookings().filter(x=>x.mobile===currentUser);
+
+  if(!list.length){
+    $("myBookings").textContent="अभी कोई enquiry नहीं है।";
+    return;
+  }
+
+  $("myBookings").innerHTML=list.map(x=>
+    `<div class="item">
+      <b>${escapeHTML(x.pickup)} → ${escapeHTML(x.drop)}</b><br>
+      ${escapeHTML(x.car)} | ${escapeHTML(x.distance)} KM<br>
+      Estimated Fare: ₹${Number(x.fare).toLocaleString("en-IN")}<br>
+      <small>${escapeHTML(x.date)}</small>
+    </div>`
+  ).join("");
 }
+
+/* ADMIN ENQUIRY HISTORY */
+function showAllBookings(){
+  const list=getBookings();
+
+  if(!list.length){
+    $("allBookings").textContent="अभी कोई enquiry नहीं है।";
+    return;
+  }
+
+  $("allBookings").innerHTML=list.map(x=>
+    `<div class="item">
+      <b>${escapeHTML(x.mobile)}</b><br>
+      ${escapeHTML(x.pickup)} → ${escapeHTML(x.drop)}<br>
+      ${escapeHTML(x.car)} | ${escapeHTML(x.distance)} KM<br>
+      Fare: ₹${Number(x.fare).toLocaleString("en-IN")}<br>
+      <small>${escapeHTML(x.date)}</small>
+    </div>`
+  ).join("");
+}
+
+function clearBookings(){
+  if(confirm("क्या सभी demo enquiries हटानी हैं?")){
+    localStorage.removeItem("travelBookings");
+    showAllBookings();
+  }
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+/* LANGUAGE SWITCH */
+let english=false;
 
 function changeLanguage(){
-const h=document.getElementById("heading");
-const p=document.getElementById("intro");
-if(h.dataset.lang!=="en"){
-h.innerHTML="Your Journey,<br>Our Priority.";
-p.textContent="Contact us for train, bus, flight bookings, car rental and tour packages.";
-h.dataset.lang="en";
-document.getElementById("lang").textContent="हिन्दी";
-}else{
-h.innerHTML="आपका सफर,<br>हमारी जिम्मेदारी।";
-p.textContent="ट्रेन, बस, फ्लाइट टिकट, कार रेंटल और टूर पैकेज के लिए हमसे संपर्क करें।";
-h.dataset.lang="hi";
-document.getElementById("lang").textContent="English";
-}
+  english=!english;
+
+  $("heading").innerHTML=english
+    ?"Your Journey,<br>Our Priority."
+    :"आपका सफर,<br>हमारी जिम्मेदारी।";
+
+  $("intro").textContent=english
+    ?"Contact us for train, bus, flight bookings, car rental and tour packages."
+    :"ट्रेन, बस, फ्लाइट टिकट, कार रेंटल और टूर पैकेज के लिए हमसे संपर्क करें।";
+
+  $("lang").textContent=english?"हिन्दी":"English";
 }
 
-function loadRates(){
-const r=getRates();
-document.getElementById("cretaRate").value=r.creta;
-document.getElementById("otherRate").value=r.other;
-document.getElementById("minimum").value=r.minimum;
+/* START */
+function startApp(){
+  if(location.hash==="#admin"){
+    showPage("adminLoginPage");
+    return;
+  }
+
+  if(localStorage.getItem("travelSession")){
+    openCustomer();
+  }else{
+    showPage("loginPage");
+  }
 }
-loadRates();
+
+window.addEventListener("hashchange",startApp);
+startApp();
 </script>
 </body>
 </html>
