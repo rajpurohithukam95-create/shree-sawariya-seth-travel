@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Sawariya Seth Travel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f9ff;color:#18324d}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd}
+.logo{font-size:19px;font-weight:bold;color:#0b3970}
+.logo small{display:block;font-size:10px;color:#1680db;letter-spacing:2px}
+nav a{margin:0 9px;text-decoration:none;color:#17365c;font-weight:bold}
+button,.btn{padding:12px 17px;border:0;border-radius:8px;background:#1677d2;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.hero{padding:75px 7%;background:linear-gradient(120deg,#08284d,#1677d2);color:white}
+.hero h1{font-size:45px;margin:12px 0}
+.hero p{font-size:17px;line-height:1.7;max-width:600px}
+section{padding:45px 6%}
+h2{text-align:center;color:#0b3970}
+.sub{text-align:center;color:#64748b}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:white;padding:23px;border-radius:14px;box-shadow:0 3px 15px #dce6f2}
+.card h3{color:#0b3970}
+.card p{line-height:1.6;color:#64748b}
+.card a{color:#1677d2;font-weight:bold;text-decoration:none}
+.calculator{background:#eaf4ff;border-radius:16px;padding:25px;max-width:850px;margin:25px auto}
+input,select{width:100%;padding:13px;border:1px solid #cbdced;border-radius:8px;margin:7px 0 15px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.price{font-size:30px;color:#12834a;font-weight:bold;margin:10px 0}
+.contacts{background:white;border-radius:15px;padding:25px;max-width:700px;margin:25px auto;text-align:center}
+.contacts a{color:#12834a;font-weight:bold;text-decoration:none}
+.admin{max-width:850px;margin:25px auto;background:white;padding:22px;border-radius:14px}
+footer{background:#08284d;color:white;text-align:center;padding:28px;line-height:1.8}
+@media(max-width:650px){
+nav{display:none}.hero h1{font-size:34px}
+.services{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SHREE SAWARIYA SETH TRAVEL
+<small>TRAVEL • TICKETS • TOURS</small></div>
+<nav>
+<a href="#services">Services</a>
+<a href="#fare">Car Fare</a>
+<a href="#contact">Contact</a>
+</nav>
+<button onclick="changeLanguage()" id="lang">हिन्दी</button>
+</header>
+
+<div class="hero">
+<h1 id="heading">आपका सफर,<br>हमारी जिम्मेदारी।</h1>
+<p id="intro">ट्रेन, बस, फ्लाइट टिकट, कार रेंटल और टूर पैकेज के लिए हमसे संपर्क करें। आपकी यात्रा को आसान बनाना हमारा उद्देश्य है।</p>
+<a class="btn" href="https://wa.me/919001666262">WhatsApp Enquiry</a>
+</div>
+
+<section id="services">
+<h2>हमारी यात्रा सेवाएँ</h2>
+<p class="sub">आपकी हर यात्रा के लिए एक ही जगह।</p>
+<div class="services">
+
+<div class="card">
+<h3>🚆 Train Booking</h3>
+<p>ट्रेन टिकट की ऑनलाइन बुकिंग के लिए संपर्क करें।</p>
+<a href="https://www.irctc.co.in/nget/train-search" target="_blank">IRCTC पर जाएँ →</a>
+</div>
+
+<div class="card">
+<h3>🚌 Bus Booking</h3>
+<p>बस टिकट और यात्रा की जानकारी प्राप्त करें।</p>
+<a href="https://www.redbus.in/" target="_blank">Bus Booking →</a>
+</div>
+
+<div class="card">
+<h3>✈️ Flight Booking</h3>
+<p>फ्लाइट टिकट की जानकारी और बुकिंग सहायता।</p>
+<a href="https://www.google.com/travel/flights" target="_blank">Flight Search →</a>
+</div>
+
+<div class="card">
+<h3>🚘 Car Rental</h3>
+<p>Creta और अन्य गाड़ियों की सुविधा के लिए पूछें।</p>
+<a href="#fare">किराया देखें →</a>
+</div>
+
+<div class="card">
+<h3>🏞️ Tour Packages</h3>
+<p>अपनी पसंद की जगह के लिए टूर की जानकारी लें।</p>
+<a href="https://wa.me/919001666262">Enquiry →</a>
+</div>
+
+<div class="card">
+<h3>💬 WhatsApp Booking</h3>
+<p>सीधे हमसे संपर्क करें और अपनी यात्रा प्लान करें।</p>
+<a href="https://wa.me/918619857960">Chat Now →</a>
+</div>
+
+</div>
+</section>
+
+<section id="fare">
+<h2>🚘 Car Trip Fare Calculator</h2>
+<p class="sub">अपनी दूरी डालें और अनुमानित किराया जानें।</p>
+
+<div class="calculator">
+<div class="grid">
+<div>
+<label>Pickup Location</label>
+<input id="pickup" placeholder="जैसे Raythal">
+</div>
+<div>
+<label>Drop Location</label>
+<input id="drop" placeholder="जैसे Jalore">
+</div>
+<div>
+<label>Car Select करें</label>
+<select id="vehicle" onchange="calculate()">
+<option value="creta">Creta</option>
+<option value="other">Other Car</option>
+</select>
+</div>
+<div>
+<label>Distance (KM)</label>
+<input id="km" type="number" min="1" placeholder="जैसे 100" oninput="calculate()">
+</div>
+</div>
+<p>आपका अनुमानित किराया:</p>
+<div class="price" id="price">₹0</div>
+<button onclick="booking()">WhatsApp पर Booking करें</button>
+<p><small>अंतिम किराया, टोल और अन्य शुल्क की पुष्टि WhatsApp पर होगी। दूरी अभी मैन्युअल डालनी होगी।</small></p>
+</div>
+</section>
+
+<section id="contact">
+<h2>हमसे संपर्क करें</h2>
+<div class="contacts">
+<p><b>Shree Sawariya Seth Travel</b></p>
+<p>📍 Raythal, Rajasthan – 343042</p>
+<p>📱 <a href="https://wa.me/919001666262">9001666262 – WhatsApp</a></p>
+<p>📱 <a href="https://wa.me/918619857960">8619857960 – WhatsApp</a></p>
+</div>
+</section>
+
+<section>
+<div class="admin">
+<h2>⚙️ Admin Fare Settings</h2>
+<p class="sub">यह शुरुआती डेमो सेटिंग है। अपने ब्राउज़र में रेट बदलें।</p>
+<label>Creta Rate (₹/KM)</label>
+<input type="number" id="cretaRate" value="15">
+<label>Other Car Rate (₹/KM)</label>
+<input type="number" id="otherRate" value="12">
+<label>Minimum Fare (₹)</label>
+<input type="number" id="minimum" value="300">
+<button onclick="saveRates()">Save Rates</button>
+<p id="saved"></p>
+</div>
+</section>
+
+<footer>
+<b>SHREE SAWARIYA SETH TRAVEL</b><br>
+Raythal, Rajasthan – 343042, India<br>
+© 2026 All Rights Reserved.
+</footer>
+
+<script>
+const defaults={creta:15,other:12,minimum:300};
+
+function getRates(){
+try{return {...defaults,...JSON.parse(localStorage.getItem("travelRates")||"{}")}}
+catch(e){return defaults}
+}
+
+function saveRates(){
+const rates={
+creta:Math.max(0,Number(document.getElementById("cretaRate").value)||0),
+other:Math.max(0,Number(document.getElementById("otherRate").value)||0),
+minimum:Math.max(0,Number(document.getElementById("minimum").value)||0)
+};
+localStorage.setItem("travelRates",JSON.stringify(rates));
+document.getElementById("saved").textContent="Rates Saved!";
+calculate();
+}
+
+function calculate(){
+const r=getRates();
+const km=Number(document.getElementById("km").value)||0;
+const type=document.getElementById("vehicle").value;
+const rate=type==="creta"?r.creta:r.other;
+const total=km>0?Math.max(r.minimum,km*rate):0;
+document.getElementById("price").textContent="₹"+Math.round(total).toLocaleString("en-IN");
+}
+
+function booking(){
+const pickup=document.getElementById("pickup").value.trim();
+const drop=document.getElementById("drop").value.trim();
+const km=Number(document.getElementById("km").value)||0;
+const type=document.getElementById("vehicle").value;
+if(!pickup||!drop||km<=0){
+alert("Pickup, Drop और Distance भरें।");
+return;
+}
+const r=getRates();
+const rate=type==="creta"?r.creta:r.other;
+const total=Math.max(r.minimum,km*rate);
+const car=type==="creta"?"Creta":"Other Car";
+const msg=`Car Booking Enquiry%0APickup: ${encodeURIComponent(pickup)}%0ADrop: ${encodeURIComponent(drop)}%0ACar: ${car}%0ADistance: ${km} KM%0AEstimated Fare: ₹${Math.round(total)}%0APlease confirm final fare.`;
+window.open("https://wa.me/919001666626?text="+msg,"_blank");
+}
+
+function changeLanguage(){
+const h=document.getElementById("heading");
+const p=document.getElementById("intro");
+if(h.dataset.lang!=="en"){
+h.innerHTML="Your Journey,<br>Our Priority.";
+p.textContent="Contact us for train, bus, flight bookings, car rental and tour packages.";
+h.dataset.lang="en";
+document.getElementById("lang").textContent="हिन्दी";
+}else{
+h.innerHTML="आपका सफर,<br>हमारी जिम्मेदारी।";
+p.textContent="ट्रेन, बस, फ्लाइट टिकट, कार रेंटल और टूर पैकेज के लिए हमसे संपर्क करें।";
+h.dataset.lang="hi";
+document.getElementById("lang").textContent="English";
+}
+}
+
+function loadRates(){
+const r=getRates();
+document.getElementById("cretaRate").value=r.creta;
+document.getElementById("otherRate").value=r.other;
+document.getElementById("minimum").value=r.minimum;
+}
+loadRates();
+</script>
+</body>
+</html>
